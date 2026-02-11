@@ -1,0 +1,11 @@
+torch>=2.1
+torchvision>=0.16
+numpy>=1.24
+scipy>=1.10
+nibabel>=5.2
+tqdm>=4.66
+pyyaml>=6.0
+tensorboard>=2.14
+rich>=13.7
+scikit-image>=0.22
+opencv-python>=4.8

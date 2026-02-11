@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kidney-socae-seg"
+version = "0.1.0"
+description = "Kidney segmentation with SOCAE shape priors (KiTS19)."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name="Vishal Bharadwaj Meruga"}]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

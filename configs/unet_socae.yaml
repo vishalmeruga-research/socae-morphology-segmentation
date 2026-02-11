@@ -1,0 +1,45 @@
+run:
+  name: unet_socae_kits19
+  out_dir: runs
+seed: 42
+device: cuda
+
+data:
+  root: data/kits19
+  slice_axis: 2            # axial
+  target_size: [512, 512]
+  window: [-200, 400]      # HU window from the paper
+  batch_size: 8
+  num_workers: 4
+  train_split: 0.85
+
+augment:
+  hflip_p: 0.5
+  contrast_range: [0.8, 1.2]
+  gamma_range: [0.8, 1.2]
+
+model:
+  backbone: unet2d
+  in_channels: 1
+  num_classes: 3           # background, kidney, tumor
+  base_channels: 32
+
+socae:
+  enabled: true
+  latent_dim: 128
+  shape_loss_weight: 0.2   # tune this
+  distance_map: signed     # signed distance map reconstruction
+
+train:
+  epochs: 30
+  lr: 1e-3
+  weight_decay: 1e-5
+  amp: true
+  log_every: 25
+  val_every: 1
+  ckpt_every: 1
+  early_stop_patience: 10
+
+loss:
+  bce_weight: 0.3
+  dice_weight: 0.7
